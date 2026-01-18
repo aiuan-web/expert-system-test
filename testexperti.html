@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Өндірістік эксперттік жүйе — 15 сұрақ тест</title>
+  <style>
+    :root{
+      --bg:#070A1A;
+      --card:#0E1333;
+      --text:#E9ECFF;
+      --muted:#A9B0FF;
+      --line:#2B2F66;
+      --accent:#9B5CFF;
+      --accent2:#FF4FD8;
+      --good:#5CFF9B;
+      --bad:#FF5C7A;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(155,92,255,.25), transparent 60%),
+        radial-gradient(900px 500px at 85% 20%, rgba(255,79,216,.18), transparent 60%),
+        radial-gradient(900px 600px at 50% 90%, rgba(90,130,255,.12), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .wrap{
+      width:min(980px, 100%);
+      display:grid;
+      gap:18px;
+    }
+    header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .title{
+      line-height:1.1;
+    }
+    .title h1{
+      margin:0;
+      font-size: clamp(22px, 2.8vw, 34px);
+      letter-spacing:.2px;
+    }
+    .title p{
+      margin:8px 0 0;
+      color:var(--muted);
+      max-width:60ch;
+      font-size: 14.5px;
+    }
+    .badge{
+      border:1px solid rgba(155,92,255,.45);
+      background: rgba(155,92,255,.08);
+      padding:10px 12px;
+      border-radius:14px;
+      box-shadow: var(--shadow);
+      min-width: 210px;
+    }
+    .badge .row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .badge strong{
+      color:var(--text);
+      font-weight:700;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:22px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .progress{
+      height: 6px;
+      background: rgba(255,255,255,.06);
+    }
+    .progress > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width .35s ease;
+    }
+
+    .content{
+      padding: 18px 18px 16px;
+    }
+
+    .qhead{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      margin-bottom: 10px;
+    }
+    .qno{
+      font-size: 12px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color: var(--muted);
+    }
+    .question{
+      margin:6px 0 0;
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 700;
+    }
+
+    .options{
+      display:grid;
+      gap:10px;
+      margin-top: 14px;
+    }
+
+    .opt{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(14,19,51,.55);
+      cursor:pointer;
+      transition: transform .08s ease, border-color .15s ease, background .15s ease;
+      user-select:none;
+    }
+    .opt:hover{ transform: translateY(-1px); border-color: rgba(155,92,255,.35); }
+    .opt input{ margin-top: 2px; }
+    .opt .label{
+      color: var(--text);
+      font-size: 14.5px;
+      line-height:1.35;
+    }
+
+    .footer{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-top: 16px;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border:0;
+      cursor:pointer;
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-weight: 700;
+      letter-spacing:.2px;
+      color: #0B0E1F;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 14px 40px rgba(155,92,255,.25);
+      transition: transform .08s ease, filter .15s ease;
+    }
+    button:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      filter: grayscale(0.2);
+    }
+    button:hover:not(:disabled){ transform: translateY(-1px); }
+    .ghost{
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: none;
+    }
+
+    .hint{
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .result{
+      padding: 18px;
+    }
+    .result h2{
+      margin:0 0 8px;
+      font-size: 22px;
+    }
+    .score{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin: 10px 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .pill{
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      font-weight:700;
+    }
+
+    .review{
+      margin-top: 10px;
+      display:grid;
+      gap:12px;
+    }
+    .item{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(14,19,51,.45);
+      border-radius: 18px;
+      padding: 12px 12px;
+    }
+    .item .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+    }
+    .item .t{
+      font-weight:800;
+      margin:0 0 6px;
+    }
+    .tag{
+      font-size: 12px;
+      font-weight:800;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      white-space:nowrap;
+    }
+    .tag.good{ color: var(--good); border-color: rgba(92,255,155,.35); background: rgba(92,255,155,.07); }
+    .tag.bad{ color: var(--bad); border-color: rgba(255,92,122,.35); background: rgba(255,92,122,.07); }
+    .ans{
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.35;
+    }
+    .ans strong{ color: var(--text); }
+
+    .small{
+      font-size:12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    @media (max-width:520px){
+      .badge{min-width:unset; width:100%}
+      header{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>Өндірістік эксперттік жүйе — тест (15 сұрақ)</h1>
+        <p>Тақырып: өндірістік эксперттік жүйелер, компоненттері, білім қоры, шығару механизмі, қолданылуы және болашағы. Бір өту — бір нәтиже 😌</p>
+      </div>
+      <div class="badge" id="badge">
+        <div class="row"><span>Сұрақ</span><strong id="qCounter">1 / 15</strong></div>
+        <div class="row" style="margin-top:6px;"><span>Уақыт</span><strong id="timer">00:00</strong></div>
+      </div>
+    </header>
+
+    <div class="card" id="quizCard">
+      <div class="progress"><div id="bar"></div></div>
+      <div class="content" id="content"></div>
+    </div>
+
+    <div class="card" id="resultCard" style="display:none;">
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "Эксперттік жүйе дегеніміз не?",
+        options: [
+          "Ойын жасауға арналған бағдарлама",
+          "Сарапшының білімін модельдеп, шешім ұсынатын интеллектуалдық жүйе",
+          "Тек деректерді сақтау жүйесі",
+          "Интернет жылдамдататын құрал"
+        ],
+        answer: 1,
+        explain: "Эксперттік жүйе нақты саладағы сарапшы білімін қолдана отырып қорытынды жасап, шешім ұсынады."
+      },
+      {
+        q: "Эксперттік жүйедегі «білім қоры» не сақтайды?",
+        options: [
+          "Музыка мен видео",
+          "Ережелер мен фактілер",
+          "Тек пайдаланушы парольдерін",
+          "Графикалық дизайн шаблондарын"
+        ],
+        answer: 1,
+        explain: "Білім қоры (Knowledge Base) — ережелер (IF–THEN) және фактілер жинағы."
+      },
+      {
+        q: "Шығару механизмі (Inference Engine) қызметі қандай?",
+        options: [
+          "Экранның жарықтығын реттеу",
+          "Логикалық өңдеу жасап, қорытынды шығару",
+          "Файлдарды архивтеу",
+          "Компьютерді өшіру"
+        ],
+        answer: 1,
+        explain: "Inference Engine — ережелерді қолданып, деректерден қорытынды жасайды."
+      },
+      {
+        q: "Өндірістік эксперттік жүйе қай салада қолданылады?",
+        options: [
+          "Тек әлеуметтік желіде",
+          "Тек білім беру платформаларында",
+          "Өнеркәсіп пен өндірістік процестерде",
+          "Тек компьютерлік ойындарда"
+        ],
+        answer: 2,
+        explain: "Өндірістік эксперттік жүйе өндірістегі бақылау, диагностика, оптимизация үшін қолданылады."
+      },
+      {
+        q: "IF–THEN ережесі нені білдіреді?",
+        options: [
+          "Егер шарт орындалса, онда әрекет/қорытынды жасалады",
+          "Компьютерді қосу командасы",
+          "Файл атының форматы",
+          "Интернет протоколы"
+        ],
+        answer: 0,
+        explain: "IF–THEN — шартты логика: 'Егер ... болса, онда ...'."
+      },
+      {
+        q: "Өндірістік эксперттік жүйенің негізгі міндеттерінің бірі:",
+        options: [
+          "Сурет салу",
+          "Ақауларды анықтау және алдын алу",
+          "Фильм монтаждау",
+          "Құжаттарды безендіру"
+        ],
+        answer: 1,
+        explain: "Жабдық ақауын табу/болжау — өндірістік эксперттік жүйенің классикалық міндеті."
+      },
+      {
+        q: "Эксперттік жүйелердің артықшылығының біреуі:",
+        options: [
+          "Тек күндіз жұмыс істейді",
+          "Шешімді жылдам қабылдайды және қателікті азайтады",
+          "Интернетсіз мүлде істемейді",
+          "Тек бір рет қана қолданылады"
+        ],
+        answer: 1,
+        explain: "Олар тұрақты, жылдам және адам факторын азайтады."
+      },
+      {
+        q: "Эксперттік жүйенің кемшілігі ретінде не дұрыс?",
+        options: [
+          "Ережелер мен фактілер қолданбайды",
+          "Құрастыру/енгізу шығыны жоғары болуы мүмкін",
+          "Әрқашан 100% дұрыс шешім береді",
+          "Тек ойдан шығарылған нәрсе"
+        ],
+        answer: 1,
+        explain: "Эксперттік жүйені жасау үшін білім жинау және енгізу көп ресурс талап етеді."
+      },
+      {
+        q: "Өндірісте эксперттік жүйе не үшін қажет болуы мүмкін?",
+        options: [
+          "Жабдықтың күйін бақылап, қауіпті жағдайды ерте табу үшін",
+          "Тек презентация жасау үшін",
+          "Тек музыка тыңдау үшін",
+          "Тек фото өңдеу үшін"
+        ],
+        answer: 0,
+        explain: "Негізгі фокус — қауіпсіздік, мониторинг, диагностика, оптимизация."
+      },
+      {
+        q: "Эксперттік жүйе «сарапшыны толық алмастырады» деген пікір:",
+        options: [
+          "Дұрыс, әрқашан толық алмастырады",
+          "Дұрыс емес, көбіне көмекші құрал ретінде жұмыс істейді",
+          "Тек мектепте дұрыс",
+          "Тек интернет болса ғана дұрыс"
+        ],
+        answer: 1,
+        explain: "Эксперттік жүйе — шешім қолдауы; кей жағдайларда адам қажет."
+      },
+      {
+        q: "Пайдаланушы интерфейсі не үшін керек?",
+        options: [
+          "Қорытындыны жасыру үшін",
+          "Пайдаланушы мен жүйе арасындағы байланыс үшін",
+          "Процессорды ауыстыру үшін",
+          "Интернетті өшіру үшін"
+        ],
+        answer: 1,
+        explain: "UI арқылы сұрақ енгізіледі, нәтиже көрсетіледі, түсіндіру беріледі."
+      },
+      {
+        q: "Өндірістік эксперттік жүйелердің бір қолдану мысалы:",
+        options: [
+          "Станок/қондырғы ақауын диагностикалау",
+          "Сторис көру",
+          "Чатта смайлик таңдау",
+          "Фон өзгертетін фильтр"
+        ],
+        answer: 0,
+        explain: "Диагностика, техникалық қызмет, апаттың алдын алу — нақты мысалдар."
+      },
+      {
+        q: "Industry 4.0 контекстінде эксперттік жүйелердің рөлі:",
+        options: [
+          "Маңызы жоқ",
+          "Автоматтандыру мен «ақылды зауытты» дамытуға көмектеседі",
+          "Тек кітапта қалады",
+          "Тек дизайн үшін керек"
+        ],
+        answer: 1,
+        explain: "Эксперттік жүйелер AI/IoT/SCADA сияқты жүйелермен бірге өндірісті ақылды етеді."
+      },
+      {
+        q: "Өндірістік эксперттік жүйе қандай пайда береді?",
+        options: [
+          "Өндіріс тиімділігін және қауіпсіздігін арттыру",
+          "Тек әдемі интерфейс жасау",
+          "Тек ойын деңгейін көтеру",
+          "Тек телефонды зарядтау"
+        ],
+        answer: 0,
+        explain: "Тиімділік, сапа, қауіпсіздік — негізгі бенефит."
+      },
+      {
+        q: "Эксперттік жүйеде шешім қалай шығарылады?",
+        options: [
+          "Кездейсоқ таңдалады",
+          "Ережелер мен фактілерге сүйеніп логикалық қорытынды жасау арқылы",
+          "Тек пайдаланушы айтқанын қайталайды",
+          "Тек интернеттен көшіріп алады"
+        ],
+        answer: 1,
+        explain: "Дерек (факт) + ереже → логикалық қорытынды."
+      }
+    ];
+
+    const content = document.getElementById("content");
+    const resultCard = document.getElementById("resultCard");
+    const quizCard = document.getElementById("quizCard");
+    const resultEl = document.getElementById("result");
+    const qCounter = document.getElementById("qCounter");
+    const bar = document.getElementById("bar");
+    const timerEl = document.getElementById("timer");
+
+    let index = 0;
+    let answers = new Array(questions.length).fill(null);
+    let startTs = Date.now();
+    let timerId = null;
+
+    function pad(n){ return String(n).padStart(2,'0'); }
+    function startTimer(){
+      if(timerId) return;
+      timerId = setInterval(() => {
+        const s = Math.floor((Date.now() - startTs)/1000);
+        const mm = Math.floor(s/60);
+        const ss = s%60;
+        timerEl.textContent = `${pad(mm)}:${pad(ss)}`;
+      }, 250);
+    }
+
+    function render(){
+      startTimer();
+      const q = questions[index];
+      qCounter.textContent = `${index+1} / ${questions.length}`;
+      bar.style.width = `${((index)/questions.length)*100}%`;
+
+      const picked = answers[index];
+
+      content.innerHTML = `
+        <div class="qhead">
+          <div>
+            <div class="qno">Сұрақ ${index+1}</div>
+            <div class="question">${q.q}</div>
+          </div>
+          <div class="hint">Бір жауап таңдаңыз</div>
+        </div>
+
+        <div class="options" role="radiogroup" aria-label="Жауап нұсқалары">
+          ${q.options.map((opt, i) => `
+            <label class="opt">
+              <input type="radio" name="opt" value="${i}" ${picked===i ? "checked":""} />
+              <div class="label">${opt}</div>
+            </label>
+          `).join("")}
+        </div>
+
+        <div class="footer">
+          <button class="ghost" id="prevBtn" ${index===0 ? "disabled":""}>Артқа</button>
+          <div class="hint">${index < questions.length-1 ? "Келесіге өту үшін жауап таңдаңыз" : "Соңғы сұрақ: жауап беріп, аяқтаңыз"}</div>
+          <button id="nextBtn" disabled>${index < questions.length-1 ? "Келесі" : "Аяқтау"}</button>
+        </div>
+        <div class="small">Ескерту: бет жаңартылса, жауаптар өшеді.</div>
+      `;
+
+      const nextBtn = document.getElementById("nextBtn");
+      const prevBtn = document.getElementById("prevBtn");
+      const radios = content.querySelectorAll('input[type="radio"][name="opt"]');
+
+      function updateNextState(){
+        nextBtn.disabled = answers[index] === null;
+      }
+
+      radios.forEach(r => {
+        r.addEventListener("change", (e) => {
+          answers[index] = Number(e.target.value);
+          updateNextState();
+        });
+      });
+
+      prevBtn.addEventListener("click", () => {
+        index = Math.max(0, index-1);
+        render();
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if(index < questions.length-1){
+          index++;
+          render();
+        }else{
+          finish();
+        }
+      });
+
+      updateNextState();
+    }
+
+    function finish(){
+      clearInterval(timerId);
+      timerId = null;
+
+      const total = questions.length;
+      let correct = 0;
+
+      const reviewHtml = questions.map((q, i) => {
+        const user = answers[i];
+        const ok = user === q.answer;
+        if(ok) correct++;
+
+        const userText = (user === null) ? "Жауап берілмеді" : q.options[user];
+        const correctText = q.options[q.answer];
+
+        return `
+          <div class="item">
+            <div class="top">
+              <div>
+                <div class="t">${i+1}. ${q.q}</div>
+                <div class="ans"><strong>Сіздің жауабыңыз:</strong> ${userText}</div>
+                ${ok ? "" : `<div class="ans"><strong>Дұрыс жауап:</strong> ${correctText}</div>`}
+                <div class="ans"><strong>Түсіндіру:</strong> ${q.explain}</div>
+              </div>
+              <div class="tag ${ok ? "good":"bad"}">${ok ? "Дұрыс":"Қате"}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const percent = Math.round((correct/total)*100);
+      const spentSec = Math.floor((Date.now() - startTs)/1000);
+      const mm = Math.floor(spentSec/60);
+      const ss = spentSec%60;
+
+      quizCard.style.display = "none";
+      resultCard.style.display = "block";
+
+      resultEl.innerHTML = `
+        <h2>Нәтиже</h2>
+        <div class="score">
+          <span class="pill">Дұрыс: ${correct} / ${total}</span>
+          <span class="pill">Пайыз: ${percent}%</span>
+          <span class="pill">Уақыт: ${pad(mm)}:${pad(ss)}</span>
+        </div>
+        <div class="hint">Қате сұрақтардың төменінде дұрыс жауабы мен түсіндірмесі көрсетілген.</div>
+
+        <div class="review">${reviewHtml}</div>
+
+        <div class="footer" style="margin-top:18px;">
+          <button class="ghost" id="restartBtn">Қайта тапсыру</button>
+          <div class="hint">Файлды GitHub Pages-ке қойсаң, бәрі кіріп тапсыра алады.</div>
+          <button id="copyBtn">Сілтеме туралы нұсқаулық</button>
+        </div>
+      `;
+
+      document.getElementById("restartBtn").addEventListener("click", () => {
+        index = 0;
+        answers = new Array(questions.length).fill(null);
+        startTs = Date.now();
+        quizCard.style.display = "block";
+        resultCard.style.display = "none";
+        render();
+      });
+
+      document.getElementById("copyBtn").addEventListener("click", () => {
+        alert(
+`GitHub Pages қысқа нұсқаулық:
+1) GitHub-та жаңа репо аш: expert-system-test
+2) index.html деп осы файлды жүкте (Upload files)
+3) Settings → Pages → Deploy from a branch
+4) Branch: main, Folder: /root → Save
+5) 1-2 минуттан кейін саған сайттың URL шығады (сол — ссылка)`
+        );
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
